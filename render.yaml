@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: kisangrid-flask-demo
+    runtime: python
+    plan: free
+    autoDeployTrigger: "off"
+    buildCommand: pip install -r requirements.txt
+    startCommand: gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 2 --timeout 120 app:app
+    healthCheckPath: /health
+    envVars:
+      - key: KISANMITRA_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: AUTH_COOKIE_SECURE
+        value: "true"
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: KISANMITRA_DB
+        value: /tmp/kisangrid.db
+      - key: OMP_NUM_THREADS
+        value: "2"

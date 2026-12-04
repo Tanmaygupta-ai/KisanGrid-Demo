@@ -1,0 +1,118 @@
+<section id="page-recommend" class="page-panel hidden" aria-labelledby="recommend-title">
+  <header class="page-heading">
+    <h1 id="recommend-title" class="page-title">Crop recommendations</h1>
+    <p class="page-subtitle">Compare crops for your district and season by estimated profit, yield, and weather fit.</p>
+  </header>
+
+  <form id="recommend-form" class="form-card" aria-labelledby="recommend-form-title">
+    <div class="panel-heading">
+      <span class="section-icon">{{ icon('map-pin') }}</span>
+      <h2 id="recommend-form-title" class="card-title">Farm location</h2>
+    </div>
+    <div class="field-grid field-grid--three">
+      <label class="field-label">State
+        <select id="rec-state" required><option value="">Choose state</option></select>
+      </label>
+      <label class="field-label">District
+        <select id="rec-district" required disabled><option value="">Choose district</option></select>
+      </label>
+      <label class="field-label">Season
+        <select id="rec-season" required disabled><option value="">Choose season</option></select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Recommend crops</button>
+    </div>
+  </form>
+
+  <div id="recommend-results" class="results"></div>
+  <section id="crop-detail" class="results hidden" aria-label="Crop details"></section>
+</section>
+
+<section id="page-yield" class="page-panel hidden" aria-labelledby="yield-title">
+  <header class="page-heading">
+    <h1 id="yield-title" class="page-title">Yield prediction</h1>
+    <p class="page-subtitle">Estimate your harvest and compare how rainfall and fertilizer scenarios affect the result.</p>
+  </header>
+
+  <form id="yield-form" class="form-card" aria-labelledby="yield-form-title">
+    <div class="panel-heading">
+      <span class="section-icon">{{ icon('chart') }}</span>
+      <h2 id="yield-form-title" class="card-title">Crop and location</h2>
+    </div>
+    <div class="field-grid field-grid--four">
+      <label class="field-label">State
+        <select id="yield-state" required><option value="">Choose state</option></select>
+      </label>
+      <label class="field-label">District
+        <select id="yield-district" required disabled><option value="">Choose district</option></select>
+      </label>
+      <label class="field-label">Season
+        <select id="yield-season" required disabled><option value="">Choose season</option></select>
+      </label>
+      <label class="field-label">Crop
+        <select id="yield-crop" required disabled><option value="">Choose crop</option></select>
+      </label>
+    </div>
+    <fieldset class="workflow-fieldset">
+      <legend class="workflow-legend">Growing conditions</legend>
+      <div class="field-grid field-grid--four">
+        <label class="field-label">Land area (hectares)
+          <input id="yield-area" type="number" min="0.1" max="1000" step="0.1" value="1" required>
+        </label>
+        <label class="field-label">Annual rainfall (mm)
+          <input id="yield-rainfall" type="number" min="50" max="6000" step="1" value="800" required>
+        </label>
+        <label class="field-label">Rainfall scenario
+          <select id="yield-rain-scenario" required><option value="">Choose scenario</option></select>
+        </label>
+        <label class="field-label">Fertilizer scenario
+          <select id="yield-fertilizer-scenario" required><option value="">Choose scenario</option></select>
+        </label>
+      </div>
+    </fieldset>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Predict yield</button>
+    </div>
+  </form>
+
+  <div id="yield-results" class="results"></div>
+</section>
+
+<section id="page-weather" class="page-panel hidden" aria-labelledby="weather-title">
+  <header class="page-heading">
+    <h1 id="weather-title" class="page-title">Weather explorer</h1>
+    <p class="page-subtitle">Explore historical state-season averages and see which crops fit the typical temperature and rainfall.</p>
+  </header>
+
+  <form id="weather-form" class="form-card" aria-labelledby="weather-form-title">
+    <div class="panel-heading">
+      <span class="section-icon">{{ icon('cloud') }}</span>
+      <h2 id="weather-form-title" class="card-title">Weather region</h2>
+    </div>
+    <div class="field-grid field-grid--two">
+      <label class="field-label">State
+        <select id="weather-state" required><option value="">Choose state</option></select>
+      </label>
+      <label class="field-label">Season
+        <select id="weather-season" required disabled><option value="">Choose season</option></select>
+      </label>
+    </div>
+    <div class="form-actions">
+      <button class="primary-button" type="submit">Explore weather</button>
+    </div>
+  </form>
+
+  <div id="weather-results" class="results"></div>
+</section>
+
+<section id="page-stats" class="page-panel hidden" aria-labelledby="stats-title">
+  <header class="page-heading">
+    <h1 id="stats-title" class="page-title">Project statistics</h1>
+    <p class="page-subtitle">Inspect crop records, district coverage, yield trends, and the reported performance of the models.</p>
+  </header>
+
+  <div id="stats-results">
+    <p class="form-card loading" role="status">Loading project data…</p>
+  </div>
+</section>

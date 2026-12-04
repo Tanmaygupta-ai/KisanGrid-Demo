@@ -1,0 +1,164 @@
+{% macro account_intro() %}
+  <div class="auth-intro">
+    <span class="section-icon">{{ icon('sprout') }}</span>
+    <div class="auth-copy">
+      <p class="auth-intro-title">Your crop plans, in one place.</p>
+      <p>Save recommendations by district and season so you can revisit them as you plan your next crop.</p>
+    </div>
+  </div>
+{% endmacro %}
+
+{% macro sign_in_prompt(description) %}
+  <section class="form-card account-gate" data-guest-only>
+    <div class="panel-heading">
+      <span class="section-icon">{{ icon('lock') }}</span>
+      <div>
+        <h2 class="card-title">Sign in to continue</h2>
+        <p>{{ description }}</p>
+      </div>
+    </div>
+    <div class="form-actions">
+      <a class="primary-button" href="#login" data-page="login">Sign in</a>
+      <a class="secondary-button" href="#register" data-page="register">Create an account</a>
+    </div>
+  </section>
+{% endmacro %}
+
+<section id="page-login" class="page-panel hidden" aria-labelledby="login-title">
+  <div class="auth-layout">
+    {{ account_intro() }}
+    <form id="login-form" class="form-card auth-card" method="post">
+      <div class="page-heading">
+        <h1 id="login-title" class="page-title">Sign in</h1>
+        <p class="page-subtitle">Access your profile and saved recommendations.</p>
+      </div>
+      <div class="field-grid">
+        <label class="field-label">Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="field-label">Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+      </div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">Sign in</button>
+      </div>
+      <p class="auth-switch">New to KisanGrid? <a href="#register" data-page="register">Create an account</a></p>
+    </form>
+  </div>
+</section>
+
+<section id="page-register" class="page-panel hidden" aria-labelledby="register-title">
+  <div class="auth-layout">
+    {{ account_intro() }}
+    <form id="register-form" class="form-card auth-card" method="post">
+      <div class="page-heading">
+        <h1 id="register-title" class="page-title">Create an account</h1>
+        <p class="page-subtitle">Keep your recommendations and farm details together.</p>
+      </div>
+      <div class="field-grid">
+        <label class="field-label">Name
+          <input name="name" maxlength="120" autocomplete="name" required>
+        </label>
+        <label class="field-label">Email
+          <input name="email" type="email" autocomplete="email" required>
+        </label>
+        <label class="field-label">Password
+          <input name="password" type="password" minlength="6" autocomplete="new-password" aria-describedby="register-password-hint" required>
+        </label>
+        <p id="register-password-hint" class="field-hint">At least 6 characters.</p>
+        <div class="field-grid field-grid--two">
+          <label class="field-label">State (optional)
+            <input name="state" maxlength="120" autocomplete="address-level1">
+          </label>
+          <label class="field-label">District (optional)
+            <input name="district" maxlength="120" autocomplete="address-level2">
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">Create account</button>
+      </div>
+      <p class="auth-switch">Already have an account? <a href="#login" data-page="login">Sign in</a></p>
+    </form>
+  </div>
+</section>
+
+<section id="page-account" class="page-panel hidden" aria-labelledby="account-title">
+  <div class="page-heading">
+    <h1 id="account-title" class="page-title">My profile</h1>
+    <p class="page-subtitle">Manage your farm location and sign-in details.</p>
+  </div>
+  {{ sign_in_prompt('Sign in to update your profile or change your password.') }}
+  <div id="account-panel" class="account-grid hidden" data-auth-only>
+    <div class="form-card account-summary">
+      <div class="account-identity">
+        <span class="section-icon">{{ icon('user') }}</span>
+        <div>
+          <h2 id="account-welcome" class="card-title"></h2>
+          <p id="account-email"></p>
+        </div>
+      </div>
+      <div class="account-actions">
+        <a class="secondary-button" href="#history" data-page="history">Recommendation history</a>
+        <button id="logout-button" class="secondary-button" type="button">Sign out</button>
+      </div>
+    </div>
+    <form id="profile-form" class="form-card" method="post">
+      <div class="panel-heading">
+        <h2 class="card-title">Account details</h2>
+      </div>
+      <div class="field-grid">
+        <label class="field-label">Name
+          <input name="name" maxlength="120" autocomplete="name" required>
+        </label>
+        <div class="field-grid field-grid--two">
+          <label class="field-label">State
+            <input name="state" maxlength="120" autocomplete="address-level1">
+          </label>
+          <label class="field-label">District
+            <input name="district" maxlength="120" autocomplete="address-level2">
+          </label>
+        </div>
+      </div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">Save details</button>
+      </div>
+    </form>
+    <form id="password-form" class="form-card" method="post">
+      <div class="panel-heading">
+        <h2 class="card-title">Change password</h2>
+      </div>
+      <div class="field-grid">
+        <label class="field-label">Current password
+          <input name="current_password" type="password" autocomplete="current-password" required>
+        </label>
+        <label class="field-label">New password
+          <input name="new_password" type="password" minlength="8" autocomplete="new-password" aria-describedby="new-password-hint" required>
+        </label>
+        <p id="new-password-hint" class="field-hint">Use at least 8 characters. Updating your password ends other active sign-ins.</p>
+      </div>
+      <div class="form-actions">
+        <button class="primary-button" type="submit">Update password</button>
+      </div>
+    </form>
+  </div>
+</section>
+
+<section id="page-history" class="page-panel hidden" aria-labelledby="history-title">
+  <div class="page-heading">
+    <h1 id="history-title" class="page-title">Recommendation history</h1>
+    <p class="page-subtitle">Reopen crop recommendations saved while you were signed in.</p>
+  </div>
+  {{ sign_in_prompt('Sign in to view the recommendations saved to your account.') }}
+  <section class="form-card hidden" data-auth-only aria-labelledby="saved-recommendations-title">
+    <div class="panel-heading history-heading">
+      <div class="account-identity">
+        <span class="section-icon">{{ icon('history') }}</span>
+        <h2 id="saved-recommendations-title" class="card-title">Saved recommendations</h2>
+      </div>
+      <button id="refresh-history" class="secondary-button" type="button">{{ icon('refresh') }} Refresh</button>
+    </div>
+    <div id="history-list" class="results" aria-live="polite"><p class="loading">Loading saved recommendations…</p></div>
+  </section>
+</section>
